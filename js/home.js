@@ -3,47 +3,17 @@ import { GALLERY } from "./gallery-data.js";
 import { defaultDesign } from "./catalog.js";
 import { esc, studioLink } from "./site.js";
 
-/* Hero: a sweater you can recolor, then take to the studio. */
+/* Hero: real photos of Jihane's work. */
 const hero = document.getElementById("hero-art");
-const rail = document.querySelector(".swatch-rail");
-const looks = [
-  { name: "Blush and moss", main: "#F6D3DB", accent: "#4E6B46", trim: "#F4EFE6" },
-  { name: "Saffron and milk", main: "#E0A43A", accent: "#F4EFE6", trim: "#F4EFE6" },
-  { name: "Sky and navy", main: "#9CC3E0", accent: "#1F2C4C", trim: "#1F2C4C" },
-  { name: "Tomato and butter", main: "#D9462E", accent: "#F2D477", trim: "#F2D477" },
-  { name: "Lavender and plum", main: "#B7A6D9", accent: "#6E2E55", trim: "#B7A6D9" },
-];
-let design = { ...defaultDesign("sweater"), pattern: "stripes", stripe: "m", ...looks[0] };
-
-function drawHero(animate) {
-  hero.innerHTML = renderPiece(design, { title: `Striped crochet sweater in ${looks.find((l) => l.main === design.main)?.name ?? "custom colors"}` });
-  if (animate) {
-    hero.classList.remove("piece-swap");
-    void hero.offsetWidth;
-    hero.classList.add("piece-swap");
-  }
-}
-
-looks.forEach((l, i) => {
-  const b = document.createElement("button");
-  b.className = "yarn";
-  b.type = "button";
-  b.style.setProperty("--c", `linear-gradient(90deg, ${l.main} 50%, ${l.accent} 50%)`);
-  b.style.background = `repeating-linear-gradient(115deg, transparent 0 3px, rgba(0,0,0,.09) 3px 4.5px), linear-gradient(90deg, ${l.main} 50%, ${l.accent} 50%)`;
-  b.setAttribute("aria-label", l.name);
-  b.setAttribute("aria-pressed", String(i === 0));
-  b.addEventListener("click", () => {
-    rail.querySelectorAll(".yarn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    design = { ...design, ...l };
-    drawHero(true);
-  });
-  rail.append(b);
-});
-drawHero(false);
-
+document.querySelector(".swatch-rail")?.remove();
+hero.innerHTML = `
+  <a href="gallery.html" aria-label="Visit the gallery" style="display:block;position:relative;text-decoration:none">
+    <img src="assets/cherry-granny.jpg" alt="Granny-square crochet cardigan in cherry red and cream"
+      style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 28px 28px;box-shadow:0 18px 40px rgba(0,0,0,.14)">
+    <img src="assets/pebble-pouch.jpg" alt="Cream crochet pouch with a button closure"
+      style="position:absolute;left:-4%;bottom:-5%;width:38%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;border:6px solid #F4EFE6;box-shadow:0 12px 28px rgba(0,0,0,.18)">
+  </a>`;
 hero.style.cursor = "pointer";
-hero.title = "Open this design in the studio";
-hero.addEventListener("click", () => (location.href = studioLink(design)));
 
 /* Featured pieces */
 const featured = document.getElementById("featured");
