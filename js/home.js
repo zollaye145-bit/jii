@@ -47,7 +47,11 @@ hero.addEventListener("click", () => (location.href = studioLink(design)));
 
 /* Featured pieces */
 const featured = document.getElementById("featured");
-const picks = ["first-snow", "lavender-hour", "little-cherry", "sunday-market"].map((id) => GALLERY.find((g) => g.id === id)).filter(Boolean);
+const photoPieces = {
+  "cherry-granny": { id: "cherry-granny", title: "Cherry Granny", year: 2026, hours: 40, photo: "assets/cherry-granny.jpg", design: { piece: "cardigan" } },
+  "pebble-pouch": { id: "pebble-pouch", title: "Pebble Pouch", year: 2026, hours: 3, photo: "assets/pebble-pouch.jpg", design: { piece: "tote" } },
+};
+const picks = ["cherry-granny", "first-snow", "pebble-pouch", "little-cherry"].map((id) => photoPieces[id] ?? GALLERY.find((g) => g.id === id)).filter(Boolean);
 featured.innerHTML = picks
   .map((g) => {
     const d = { ...defaultDesign(g.design.piece), ...g.design };
